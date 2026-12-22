@@ -1,0 +1,29 @@
+{% extends "blog/base.html" %}
+
+{% block title %}{{ article.titre }} — BacFacile{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <a href="{% url 'accueil' %}" class="btn btn-sm btn-outline-secondary btn-retour mb-4">
+        ← Retour aux articles
+      </a>
+
+      <article class="card article-card bg-body shadow-sm">
+        <div class="card-body p-4 p-md-5">
+          <div class="mb-3">
+            <span class="badge bg-secondary-subtle text-body border fw-normal">
+              Publié le {{ article.date_creation|date:"d M Y à H:i" }}
+            </span>
+          </div>
+
+          <h1 class="display-6 fw-bold text-body mb-4">{{ article.titre }}</h1>
+
+          <div class="fs-5 lh-lg text-body">
+            {{ article.contenu|linebreaks }}
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+{% endblock %}

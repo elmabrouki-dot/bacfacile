@@ -1,0 +1,74 @@
+<section class="chap band"><div class="wrap">
+  <div class="head">
+    <div><div class="kicker">Physique · Électricité · 1re bac SM</div>
+    <h2 style="margin:0">Énergie potentielle électrostatique</h2></div>
+    <span class="st on">Chapitre complet</span>
+  </div>
+  <nav class="subnav scroll" aria-label="Sections du chapitre"><a href="#wb1">1. Travail de la force</a><a href="#wb2">2. Potentiel</a><a href="#wb3">3. Énergie potentielle</a><a href="#wb4">4. Équipotentielles</a><a href="#wb5">5. Conservation de l'énergie</a><a href="#wb-sim">Simulation</a><a href="#wb-resume">Résumé</a><a href="#wb-exercices">Exercices</a><a href="#wb-qcm">QCM</a></nav>
+  <div class="grid2">
+  <article>
+
+    <h3 id="wb1">1. Travail de la force électrostatique dans un champ uniforme</h3>
+    <p>Une charge $q$ placée dans un champ uniforme $\vec E$ subit la force constante $\vec F = q\vec E$. Quand elle va de $A$ à $B$, le travail de cette force est :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$W_{A\to B}(\vec F) = \vec F\cdot\overrightarrow{AB} = q\,\vec E\cdot\overrightarrow{AB}$$</div>
+    <p>Si $A$ et $B$ sont sur une même ligne de champ, dans le sens de $\vec E$, avec $AB = d$ : $W = q\,E\,d$. Ce travail <b>ne dépend pas du chemin suivi</b> entre $A$ et $B$ : la force électrostatique est <b>conservative</b>. Il est nul si le déplacement est perpendiculaire au champ.</p>
+
+    <h3 id="wb2">2. Potentiel et différence de potentiel</h3>
+    <p>À chaque point de l'espace, on associe un <b>potentiel électrostatique</b> $V$ (en volts). Le travail de la force électrostatique s'écrit avec la différence de potentiel (tension) $U_{AB} = V_A - V_B$ :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$W_{A\to B}(\vec F) = q\,(V_A - V_B) = q\,U_{AB}$$</div>
+    <p>Dans un champ uniforme, avec $A$ et $B$ sur une même ligne de champ orientée dans le sens de $\vec E$ :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$U_{AB} = V_A - V_B = E\,d \qquad\Longrightarrow\qquad E = \frac{U_{AB}}{d}$$</div>
+    <p>Le champ est dirigé vers les potentiels <b>décroissants</b>. L'énergie des particules se compte souvent en <b>électronvolts</b> : $1\ \text{eV} = 1{,}6\times10^{-19}$ J.</p>
+
+    <h3 id="wb3">3. Énergie potentielle électrostatique</h3>
+    <p>La force étant conservative, on définit l'énergie potentielle électrostatique d'une charge $q$ placée en un point de potentiel $V$ :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$E_p = q\,V\ (+\text{ constante}) \qquad W_{A\to B}(\vec F) = E_p(A) - E_p(B) = -\Delta E_p$$</div>
+    <p>La référence ($E_p = 0$) se choisit librement : par exemple, la plaque négative, où $V = 0$. Dans un champ uniforme dirigé selon $+x$, $E_p$ varie linéairement : $E_p(x) = E_p(0) - q\,E\,x$.</p>
+
+    <h3 id="wb4">4. Surfaces équipotentielles</h3>
+    <p>Une <b>surface équipotentielle</b> est l'ensemble des points de même potentiel. Elle est perpendiculaire aux lignes de champ, et $\vec E$ la traverse du potentiel le plus haut vers le plus bas. Dans un champ uniforme, ce sont des plans parallèles aux plaques. Le travail de la force électrostatique est <b>nul</b> pour un déplacement sur une équipotentielle.</p>
+
+    <h3 id="wb5">5. Conservation de l'énergie totale</h3>
+    <p>Pour une particule chargée soumise <b>uniquement</b> à la force électrostatique (poids négligeable), le théorème de l'énergie cinétique donne $\Delta E_c = W = -\Delta E_p$, donc l'énergie totale se conserve :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$E_c + E_p = \text{constante} \qquad\text{soit}\qquad \tfrac12 m v_B^2 - \tfrac12 m v_A^2 = q\,U_{AB}$$</div>
+    <p>Une particule partant du repos et traversant une tension $U$ acquiert ainsi l'énergie cinétique $|q|\,U$ : c'est le principe de l'<b>accélérateur de particules</b>. Le poids est négligeable devant la force électrostatique pour une particule élémentaire.</p>
+    <figure class="fig simbox" id="wb-sim"><b class="t">Simulation : charge lâchée dans un champ uniforme</b>
+      <svg id="wbsim" class="plot" role="img" aria-label="Énergies potentielle, cinétique et totale en fonction de la position"></svg>
+      <div class="legend"><span><i style="background:var(--blueInk)"></i>énergie potentielle $E_p$</span><span><i style="background:#c0392b"></i>énergie cinétique $E_c$</span><span><i style="background:#8799a7"></i>énergie totale</span></div><div class="ctl"><label for="wbU">tension U (V) = <b id="wbUv"></b></label><input id="wbU" type="range" min="100" max="1000" step="50" value="400"></div><div class="ctl"><label for="wbD">distance entre les plaques d (cm) = <b id="wbDv"></b></label><input id="wbD" type="range" min="5" max="20" step="1" value="10"></div><div class="ctl"><label for="wbQ">charge q (nC) = <b id="wbQv"></b></label><input id="wbQ" type="range" min="1" max="10" step="1" value="5"></div><div class="ctl"><label for="wbX">position x/d (%) = <b id="wbXv"></b></label><input id="wbX" type="range" min="0" max="100" step="1" value="50"></div><div class="readout"><span>$E$ <b id="wbE"></b></span><span>$E_p$ <b id="wbP"></b></span><span>$E_c$ <b id="wbC"></b></span><span>vitesse <b id="wbV"></b></span></div><figcaption>Charge positive lâchée sans vitesse initiale depuis la plaque positive ($x = 0$, $V = U$) vers la plaque négative ($V = 0$). Masse de la particule : 1 mg. Poids négligé.</figcaption></figure>
+
+  </article>
+  <aside class="aside"><h4>À maîtriser cette année</h4><ul><li>Calculer le travail de $q\vec E$ dans un champ uniforme.</li><li>Relier travail, tension et potentiels : $W = qU_{AB}$.</li><li>Écrire $E_p = qV$ et $W = -\Delta E_p$.</li><li>Tracer des équipotentielles et les relier aux lignes de champ.</li><li>Appliquer la conservation de $E_c + E_p$.</li></ul><p class="note">Retiens : $E = U/d$ ; $W = qU_{AB}$ ; $1\ \text{eV} = 1{,}6\times10^{-19}$ J. Une charge négative gagne de l'énergie cinétique en allant vers les potentiels croissants.</p></aside>
+  </div>
+</div></section>
+
+<section class="resume band" id="wb-resume"><div class="wrap">
+  <h2>Résumé : énergie potentielle électrostatique</h2>
+  <div class="cards"><div class="card"><h4>Travail</h4>$W_{A\to B} = q\vec E\cdot\overrightarrow{AB}$, indépendant du chemin</div><div class="card"><h4>Tension</h4>$W = q(V_A - V_B) = qU_{AB}$</div><div class="card"><h4>Champ uniforme</h4>$E = U_{AB}/d$, vers les $V$ décroissants</div><div class="card"><h4>Énergie potentielle</h4>$E_p = qV$ ; $W = -\Delta E_p$</div><div class="card"><h4>Équipotentielles</h4>Perpendiculaires aux lignes de champ ; $W = 0$</div><div class="card"><h4>Conservation</h4>$E_c + E_p = $ constante ; $\Delta E_c = qU_{AB}$</div></div>
+</div></section>
+
+<section class="band" id="wb-exercices"><div class="wrap">
+  <h2>Exercices corrigés</h2>
+  <p>Cherche d&#39;abord seul, puis ouvre la correction détaillée.</p>
+  <div class="ex">
+    <h3>Exercice 1 · Travail de la force électrostatique <span class="lvl">Facile</span></h3>
+    <p>Dans un champ uniforme $E = 5{,}0\times10^{3}$ V·m⁻¹, une charge $q = +3{,}0$ nC se déplace de $A$ à $B$ sur une même ligne de champ, dans le sens du champ, avec $AB = 4{,}0$ cm.</p><ol><li>Calculer le travail de la force électrostatique.</li><li>En déduire la tension $U_{AB}$.</li><li>Que vaut le travail si le déplacement est perpendiculaire au champ ?</li></ol>
+    <details><summary>Voir la correction</summary><div><p><b>1.</b> $W = qEd = 3{,}0\times10^{-9} \times 5{,}0\times10^{3} \times 4{,}0\times10^{-2} = 6{,}0\times10^{-7}$ J.</p><p><b>2.</b> $U_{AB} = Ed = 5{,}0\times10^{3} \times 4{,}0\times10^{-2} = 2{,}0\times10^{2}$ V. On retrouve $W = qU_{AB} = 6{,}0\times10^{-7}$ J.</p><p><b>3.</b> $\vec F \perp \overrightarrow{AB}$ : le produit scalaire est nul, donc $W = 0$ (équipotentielle).</p></div></details>
+  </div>
+  <div class="ex">
+    <h3>Exercice 2 · Électron entre deux plaques <span class="lvl">Moyen</span></h3>
+    <p>Deux plaques parallèles distantes de 2,0 cm sont soumises à une tension $U = 400$ V. Un électron ($m = 9{,}1\times10^{-31}$ kg) est lâché sans vitesse de la plaque négative.</p><ol><li>Calculer le champ entre les plaques.</li><li>Calculer l'énergie cinétique de l'électron à son arrivée sur la plaque positive, en joules puis en eV.</li><li>En déduire sa vitesse.</li></ol>
+    <details><summary>Voir la correction</summary><div><p><b>1.</b> $E = \dfrac{U}{d} = \dfrac{400}{2{,}0\times10^{-2}} = 2{,}0\times10^{4}$ V·m⁻¹.</p><p><b>2.</b> $E_c = |q|U = 1{,}6\times10^{-19} \times 400 = 6{,}4\times10^{-17}$ J = 400 eV.</p><p><b>3.</b> $v = \sqrt{\dfrac{2E_c}{m}} = \sqrt{\dfrac{2 \times 6{,}4\times10^{-17}}{9{,}1\times10^{-31}}} \approx 1{,}2\times10^{7}$ m·s⁻¹.</p></div></details>
+  </div>
+  <div class="ex">
+    <h3>Exercice 3 · Potentiel et énergie potentielle <span class="lvl">Approfondi</span></h3>
+    <p>Une charge $q = -2{,}0$ nC passe d'un point $A$ ($V_A = 300$ V) à un point $B$ ($V_B = 100$ V).</p><ol><li>Calculer $E_p(A)$ et $E_p(B)$ avec $E_p = qV$.</li><li>Calculer la variation d'énergie potentielle et le travail de la force électrostatique. Quel signe a ce travail ?</li><li>Si la charge est lâchée sans vitesse en $A$ et ne subit que la force électrostatique, peut-elle atteindre $B$ ?</li></ol>
+    <details><summary>Voir la correction</summary><div><p><b>1.</b> $E_p(A) = -2{,}0\times10^{-9} \times 300 = -6{,}0\times10^{-7}$ J ; $E_p(B) = -2{,}0\times10^{-9} \times 100 = -2{,}0\times10^{-7}$ J.</p><p><b>2.</b> $\Delta E_p = E_p(B) - E_p(A) = +4{,}0\times10^{-7}$ J, donc $W = -\Delta E_p = -4{,}0\times10^{-7}$ J. On vérifie : $q(V_A - V_B) = -2{,}0\times10^{-9} \times 200 = -4{,}0\times10^{-7}$ J. Le travail est <b>résistant</b> (négatif).</p><p><b>3.</b> Non. Le travail étant négatif, l'énergie cinétique diminuerait de $4{,}0\times10^{-7}$ J alors qu'elle part de zéro : elle ne peut pas aller de $A$ vers $B$ spontanément. Une charge négative se déplace vers les potentiels <b>croissants</b>.</p></div></details>
+  </div>
+</div></section>
+
+<section class="band prog" id="wb-qcm"><div class="wrap">
+  <h2>QCM d'auto-évaluation</h2>
+  <p id="wb-score" class="score">Score : 0 / 5</p>
+  <div id="wb-quiz"></div>
+  <button class="btn c" id="wb-reset" type="button" style="margin-top:14px">Recommencer</button>
+</div></section>

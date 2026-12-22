@@ -1,0 +1,80 @@
+<section class="chap band"><div class="wrap">
+  <div class="head">
+    <div><div class="kicker">Physique · Électricité · 1re bac SM</div>
+    <h2 style="margin:0">Champ électrostatique</h2></div>
+    <span class="st on">Chapitre complet</span>
+  </div>
+  <nav class="subnav scroll" aria-label="Sections du chapitre"><a href="#wa1">1. Charge électrique</a><a href="#wa2">2. Loi de Coulomb</a><a href="#wa3">3. Champ d'une charge ponctuelle</a><a href="#wa4">4. Superposition</a><a href="#wa5">5. Champ uniforme</a><a href="#wa-sim">Simulation</a><a href="#wa-resume">Résumé</a><a href="#wa-exercices">Exercices</a><a href="#wa-qcm">QCM</a></nav>
+  <div class="grid2">
+  <article>
+
+    <h3 id="wa1">1. La charge électrique</h3>
+    <p>Un corps électrisé porte une charge $q$ (en coulombs, C). Cette charge est <b>quantifiée</b> : elle est toujours un multiple entier de la charge élémentaire :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$e = 1{,}6\times10^{-19}\ \text{C} \qquad q = n\,e$$</div>
+    <p>Deux charges de même signe se <b>repoussent</b>, deux charges de signes contraires s'<b>attirent</b>. Dans un système isolé, la charge totale se <b>conserve</b>.</p>
+
+    <h3 id="wa2">2. Loi de Coulomb</h3>
+    <p>Deux charges ponctuelles $q_A$ et $q_B$, distantes de $d$, exercent l'une sur l'autre des forces de même droite d'action (la droite $AB$), de même valeur et de sens opposés :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$F = k\,\frac{|q_A\,q_B|}{d^2} \qquad k = \frac{1}{4\pi\varepsilon_0} = 9{,}0\times10^{9}\ \text{N·m}^2\text{·C}^{-2}$$</div>
+    <p>Avec le vecteur unitaire $\vec u_{AB}$ dirigé de $A$ vers $B$ : $\vec F_{A/B} = k\,\dfrac{q_A\,q_B}{d^2}\,\vec u_{AB}$. La force est <b>répulsive</b> si $q_Aq_B > 0$, <b>attractive</b> si $q_Aq_B < 0$.</p>
+
+    <h3 id="wa3">3. Vecteur champ électrostatique d'une charge ponctuelle</h3>
+    <p>Une charge $Q$ placée en $O$ modifie l'espace qui l'entoure : elle y crée un champ électrostatique $\vec E$. Une charge d'essai $q$ placée en $M$ subit la force :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$\vec F = q\,\vec E(M)$$</div>
+    <p>Le champ créé en $M$ par $Q$, à la distance $r = OM$, a pour valeur et direction :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$E = k\,\frac{|Q|}{r^2} \qquad \vec E = k\,\frac{Q}{r^2}\,\vec u_{OM}$$</div>
+    <ul>
+      <li>$\vec E$ est porté par la droite $OM$ ; il est <b>centrifuge</b> (s'éloigne de $O$) si $Q>0$, <b>centripète</b> si $Q<0$.</li>
+      <li>Unité : le volt par mètre (V·m⁻¹), équivalent au newton par coulomb (N·C⁻¹).</li>
+      <li>Si $q>0$, $\vec F$ a le sens de $\vec E$ ; si $q<0$, $\vec F$ a le sens opposé.</li>
+    </ul>
+
+    <h3 id="wa4">4. Superposition et lignes de champ</h3>
+    <p>Quand plusieurs charges ponctuelles sont présentes, le champ en $M$ est la <b>somme vectorielle</b> des champs que chacune créerait seule :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$\vec E(M) = \vec E_1(M) + \vec E_2(M) + \dots = \sum_i \vec E_i(M)$$</div>
+    <p>Une <b>ligne de champ</b> est une courbe tangente en chaque point au vecteur champ, orientée dans son sens. Elle part des charges positives et aboutit aux charges négatives ; deux lignes de champ ne se coupent jamais. Plus les lignes sont serrées, plus le champ est intense.</p>
+
+    <h3 id="wa5">5. Champ électrostatique uniforme</h3>
+    <p>Un champ est <b>uniforme</b> si son vecteur ($\vec E$) est le même en tout point : mêmes direction, sens et valeur. Les lignes de champ sont alors des droites parallèles. On le réalise entre deux plaques métalliques parallèles, planes, portées à une tension $U$ et distantes de $d$ :</p>
+    <div class="box law" style="text-align:center;font-size:19px">$$E = \frac{U}{d}$$</div>
+    <p>Le champ est perpendiculaire aux plaques, dirigé de la plaque positive vers la plaque négative. Une charge $q$ y subit la force constante $\vec F = q\vec E$.</p>
+    <figure class="fig simbox" id="wa-sim"><b class="t">Simulation : champ créé par une charge ponctuelle</b>
+      <svg id="wasim" class="plot" role="img" aria-label="Valeur du champ électrostatique en fonction de la distance"></svg>
+      <div class="legend"><span><i style="background:var(--blueInk)"></i>valeur de $E$ en fonction de $r$</span></div><div class="ctl"><label for="waQ">charge Q (nC) = <b id="waQv"></b></label><input id="waQ" type="range" min="1" max="50" step="1" value="10"></div><div class="ctl"><label for="waR">distance r (cm) = <b id="waRv"></b></label><input id="waR" type="range" min="2" max="20" step="0.5" value="5"></div><div class="ctl"><label for="waq">charge d'essai q (nC) = <b id="waqv"></b></label><input id="waq" type="range" min="1" max="10" step="1" value="2"></div><div class="readout"><span>$E$ <b id="waE"></b></span><span>force sur la charge d'essai <b id="waF"></b></span></div><figcaption>$E = kQ/r^2$ avec $k = 9{,}0\times10^9$ SI. Doubler la distance divise le champ par 4.</figcaption></figure>
+
+  </article>
+  <aside class="aside"><h4>À maîtriser cette année</h4><ul><li>Énoncer et appliquer la loi de Coulomb.</li><li>Écrire $\vec F = q\vec E$ et donner le sens de la force.</li><li>Calculer et représenter le champ d'une charge ponctuelle.</li><li>Utiliser la superposition pour deux charges.</li><li>Calculer $E = U/d$ entre deux plaques.</li></ul><p class="note">Retiens : $k = 9{,}0\times10^{9}$ SI. Convertis toujours les nC en C ($1\ \text{nC} = 10^{-9}$ C) et les cm en m.</p></aside>
+  </div>
+</div></section>
+
+<section class="resume band" id="wa-resume"><div class="wrap">
+  <h2>Résumé : champ électrostatique</h2>
+  <div class="cards"><div class="card"><h4>Charge</h4>$q = n\,e$ avec $e = 1{,}6\times10^{-19}$ C</div><div class="card"><h4>Coulomb</h4>$F = k\dfrac{|q_Aq_B|}{d^2}$</div><div class="card"><h4>Force et champ</h4>$\vec F = q\vec E$</div><div class="card"><h4>Charge ponctuelle</h4>$E = k\dfrac{|Q|}{r^2}$ ; centrifuge si $Q>0$</div><div class="card"><h4>Superposition</h4>$\vec E = \sum \vec E_i$</div><div class="card"><h4>Champ uniforme</h4>$E = U/d$, lignes parallèles</div></div>
+</div></section>
+
+<section class="band" id="wa-exercices"><div class="wrap">
+  <h2>Exercices corrigés</h2>
+  <p>Cherche d&#39;abord seul, puis ouvre la correction détaillée.</p>
+  <div class="ex">
+    <h3>Exercice 1 · Loi de Coulomb <span class="lvl">Facile</span></h3>
+    <p>Deux petites sphères portent les charges $q_A = +2{,}0$ nC et $q_B = -3{,}0$ nC. Elles sont distantes de 6,0 cm.</p><ol><li>Calculer la valeur de la force qu'elles exercent l'une sur l'autre.</li><li>La force est-elle attractive ou répulsive ?</li></ol>
+    <details><summary>Voir la correction</summary><div><p><b>1.</b> $F = 9{,}0\times10^{9} \times \dfrac{2{,}0\times10^{-9} \times 3{,}0\times10^{-9}}{(6{,}0\times10^{-2})^2} = 1{,}5\times10^{-5}$ N.</p><p><b>2.</b> Les charges sont de signes contraires : la force est <b>attractive</b>.</p></div></details>
+  </div>
+  <div class="ex">
+    <h3>Exercice 2 · Champ d'une charge ponctuelle <span class="lvl">Moyen</span></h3>
+    <p>Une charge $Q = +4{,}0$ nC est placée en $O$. Un point $M$ est à 3,0 cm de $O$.</p><ol><li>Calculer la valeur du champ en $M$ et le représenter.</li><li>Un électron ($q = -e$) est placé en $M$. Calculer la force qu'il subit et donner son sens.</li><li>À quelle distance de $O$ le champ vaut-il $1{,}0\times10^{4}$ V·m⁻¹ ?</li></ol>
+    <details><summary>Voir la correction</summary><div><p><b>1.</b> $E = 9{,}0\times10^{9} \times \dfrac{4{,}0\times10^{-9}}{(3{,}0\times10^{-2})^2} = 4{,}0\times10^{4}$ V·m⁻¹. Comme $Q>0$, $\vec E$ est dirigé de $O$ vers $M$ (centrifuge).</p><p><b>2.</b> $F = |q|E = 1{,}6\times10^{-19} \times 4{,}0\times10^{4} = 6{,}4\times10^{-15}$ N. La charge est négative : $\vec F$ est de sens opposé à $\vec E$, donc dirigée vers $O$ (attraction).</p><p><b>3.</b> $r = \sqrt{\dfrac{kQ}{E}} = \sqrt{\dfrac{9{,}0\times10^{9} \times 4{,}0\times10^{-9}}{1{,}0\times10^{4}}} = 6{,}0\times10^{-2}$ m = 6,0 cm.</p></div></details>
+  </div>
+  <div class="ex">
+    <h3>Exercice 3 · Superposition <span class="lvl">Approfondi</span></h3>
+    <p>Deux charges ponctuelles sont placées en $A$ et $B$, distants de 8,0 cm. Soit $M$ le milieu de $[AB]$.</p><ol><li>Cas 1 : $q_A = +4{,}0$ nC et $q_B = -4{,}0$ nC. Déterminer le champ en $M$.</li><li>Cas 2 : $q_A = q_B = +4{,}0$ nC. Déterminer le champ en $M$.</li></ol>
+    <details><summary>Voir la correction</summary><div><p>Chaque charge crée en $M$, à $r = 4{,}0$ cm, un champ de valeur $E_1 = 9{,}0\times10^{9} \times \dfrac{4{,}0\times10^{-9}}{(4{,}0\times10^{-2})^2} = 2{,}25\times10^{4}$ V·m⁻¹.</p><p><b>1.</b> $\vec E_A$ s'éloigne de $A$ (vers $B$) et $\vec E_B$ pointe vers $B$ : les deux champs ont le même sens. $E = 2E_1 = 4{,}5\times10^{4}$ V·m⁻¹, dirigé de $A$ vers $B$.</p><p><b>2.</b> $\vec E_A$ pointe vers $B$ et $\vec E_B$ vers $A$ : ils sont opposés et de même valeur. $\vec E(M) = \vec 0$.</p></div></details>
+  </div>
+</div></section>
+
+<section class="band prog" id="wa-qcm"><div class="wrap">
+  <h2>QCM d'auto-évaluation</h2>
+  <p id="wa-score" class="score">Score : 0 / 5</p>
+  <div id="wa-quiz"></div>
+  <button class="btn c" id="wa-reset" type="button" style="margin-top:14px">Recommencer</button>
+</div></section>

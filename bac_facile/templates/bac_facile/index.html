@@ -1,0 +1,36 @@
+{% extends "bac_facile/base.html" %}
+{% load static %}
+{% block meta %}<meta name="claude:search" content="Site éducatif de physique-chimie pour le baccalauréat marocain, filières Sciences Physiques et Sciences Mathématiques. On y trouve le programme de 1re et 2e année bac, et des chapitres complets (ondes, radioactivité, noyaux et énergie, électricité, modulation d'amplitude, cinétique chimique, équilibres chimiques) avec cours, résumé, exercices corrigés, QCM et simulateurs interactifs. Mise en page de manuel scolaire en ligne, aux couleurs du logo : bleu gris clair, bleu nuit et bleu marine.">{% endblock %}
+{% block nav %}
+    {% for n in niveaux %}<a href="{% url 'bac_facile:niveau' n.slug %}">{{ n.nom_menu }}</a>
+    {% endfor %}{% endblock %}
+{% block content %}
+<section class="hero band solo"><div class="wrap">
+  <div>
+    <img class="brand" src="{% static 'bac_facile/img/logo.png' %}" alt="Logo BAC FACILE, physique et chimie"><h1>La physique-chimie du lycée, expliquée simplement</h1>
+    <p>Cours clairs, résumés d'une page, exercices corrigés pas à pas, QCM et simulations interactives, du tronc commun scientifique jusqu'au bac. Programme marocain, en français.</p>
+    <div class="tags"><span class="tag">Tronc commun scientifique</span><span class="tag">1re bac SE et SM</span><span class="tag">2BAC PC et SM</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="niveaux"><div class="wrap">
+  <h2>Choisis ton niveau</h2>
+  <div class="lvlcards">
+    {% for n in niveaux %}
+    <a class="lvlcard" href="{% url 'bac_facile:niveau' n.slug %}"><span class="k">{{ n.filieres }}</span><h3>{{ n.titre }}</h3><p>{{ n.description }}</p><span class="n">{{ n.nb_chapitres }} chapitres complets</span><span class="n">{{ n.nb_chapitres }} simulations</span><p style="margin-top:12px"><span class="go">Ouvrir : {{ n.titre }} →</span></p></a>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section class="band prog home"><div class="wrap">
+  <h2>Dans chaque chapitre</h2>
+  <div class="cards">
+    <div class="card"><h4>Le cours</h4><p>Les notions et les formules essentielles, avec des exemples.</p></div>
+    <div class="card"><h4>Une simulation</h4><p>Fais varier les grandeurs et observe le résultat en direct.</p></div>
+    <div class="card"><h4>Le résumé</h4><p>L'essentiel du chapitre sur une page, pour réviser vite.</p></div>
+    <div class="card"><h4>Exercices corrigés</h4><p>Trois exercices de difficulté croissante, corrigés pas à pas.</p></div>
+    <div class="card"><h4>Un QCM</h4><p>Cinq questions pour vérifier que tu as compris.</p></div>
+  </div>
+</div></section>
+
+{% endblock %}

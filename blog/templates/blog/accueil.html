@@ -1,0 +1,43 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Accueil — BacFacile{% endblock %}
+
+{% block content %}
+  <section class="hero-section mb-5">
+    <h1 class="display-6 fw-bold mb-2">Bienvenue sur BacFacile</h1>
+    <p class="lead mb-0">
+      Découvrez nos derniers articles, tutoriels et retours d'expérience.
+    </p>
+  </section>
+
+  <div class="row g-4">
+    {% for article in articles %}
+      <div class="col-md-6 col-lg-4">
+        <article class="card h-100 article-card bg-body-tertiary">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="mb-2">
+              <span class="badge bg-secondary-subtle text-body border fw-normal">
+                {{ article.date_creation|date:"d M Y" }}
+              </span>
+            </div>
+            <h3 class="h5 fw-bold card-title mb-2 text-body">{{ article.titre }}</h3>
+            <p class="card-text article-excerpt mb-4">
+              {{ article.contenu }}
+            </p>
+            <div class="mt-auto">
+              <a href="{% url 'detail_article' article.id %}" class="btn btn-sm btn-outline-primary">
+                    Lire l'article →
+              </a>    
+            </div>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="alert bg-body-tertiary text-body border text-center py-5">
+          Aucun article pour le moment.
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

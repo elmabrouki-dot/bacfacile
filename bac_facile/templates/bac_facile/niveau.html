@@ -1,0 +1,32 @@
+{% extends "bac_facile/base.html" %}
+{% load bac_facile %}
+{% block title %}BAC FACILE · Physique-chimie {{ niveau.titre }}{% endblock %}
+{% block nav %}
+    <a href="{% url 'bac_facile:index' %}">Niveaux</a>
+    <a href="#accueil">{{ niveau.nom_menu }}</a>
+    <a href="#programme">Programme</a>
+    <details class="menu" id="menu"><summary>Chapitres</summary><div>
+      {% for partie, liste in groupes.items %}
+      <small>{{ partie }}</small>
+      {% for c in liste %}<a href="#{{ c.slug }}">{{ c.titre }}</a>
+      {% endfor %}{% endfor %}
+    </div></details>
+{% endblock %}
+{% block content %}
+<nav class="levels band" aria-label="Changer de niveau"><div class="wrap">{% for n in niveaux_pied %}<a href="{% url 'bac_facile:niveau' n.slug %}"{% if n.pk == niveau.pk %} aria-current="page"{% endif %}>{{ n.nom_menu }}</a>{% endfor %}</div></nav>
+
+<div class="view" id="accueil">
+{{ niveau.accueil_html|avec_logo }}
+</div>
+
+{% for c in chapitres %}<div class="view" id="{{ c.slug }}"{% if not c.publie %} hidden{% endif %}>
+{{ c.contenu|safe }}
+</div>
+
+{% endfor %}{% endblock %}
+{% block pied %}{{ niveau.pied_texte }}{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="{{ script }}"></script>
+{% endblock %}

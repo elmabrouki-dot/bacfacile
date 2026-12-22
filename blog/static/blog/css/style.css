@@ -1,0 +1,61 @@
+:root {
+  --surface-bg: #1c4e5f;
+  --card-border: #e5e7eb;
+  --excerpt-color: #1f2937;
+}
+
+[data-bs-theme="dark"] {
+  --surface-bg: #0b1120;
+  --card-border: #334155;
+  --excerpt-color: #e2e8f0;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: var(--bs-body-color);
+}
+
+/* Section d'en-tête (Hero) : texte toujours bien blanc */
+.hero-section {
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  padding: 2.5rem 2rem;
+}
+
+.hero-section p {
+  color: #cbd5e1;
+}
+
+/* Cartes d'articles */
+.article-card {
+  border: 1px solid var(--card-border);
+  border-radius: 0.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Extrait lisible dans les deux thèmes */
+.article-excerpt {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--excerpt-color);
+}
+/* Bouton "Retour" : fond du body au repos, le survol Bootstrap reste visible (bg-body !important le masquait) */
+.btn-retour {
+  --bs-btn-bg: var(--bs-body-bg);
+}
+
+.site-logo {
+  height: 40px;
+  width: 40px;
+  border-radius: 8px;
+}

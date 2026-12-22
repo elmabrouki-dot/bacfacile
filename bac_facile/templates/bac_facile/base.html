@@ -1,0 +1,31 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}BAC FACILE · Physique-chimie au lycée{% endblock %}</title>
+{% block meta %}{% endblock %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="{% static 'bac_facile/style.css' %}">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="{% url 'bac_facile:index' %}"><img src="{% static 'bac_facile/img/embleme.png' %}" alt="">BAC <b>FACILE</b></a>
+  <nav class="main" aria-label="Navigation principale">
+{% block nav %}{% endblock %}
+  </nav>
+  <a class="home-btn" href="{% url 'accueil' %}">← Accueil BacFacile</a>
+</div></header>
+{% block content %}{% endblock %}
+
+<footer class="band"><div class="wrap">
+  <div><b>BAC FACILE</b><p>{% block pied %}Physique-chimie pour le tronc commun scientifique, la 1re et la 2e année bac.{% endblock %}</p></div>
+  <div><b>Les niveaux</b><p>{% for n in niveaux_pied %}<a href="{% url 'bac_facile:niveau' n.slug %}">{{ n.titre }}</a>{% if not forloop.last %}<br>{% endif %}{% endfor %}</p></div>
+  <div><b>À savoir</b><p>Contenu rédigé à partir du programme officiel ; par Noureddine El mabrouki</p></div>
+</div></footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>
