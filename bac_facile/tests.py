@@ -31,6 +31,16 @@ class BacFacileViewTests(TestCase):
             self.assertIn('1re bac SE</div>', c.contenu)
             self.assertNotIn('SE et SM', c.contenu)
 
+    def test_pas_de_point_median_dans_text_katex(self):
+        """KaTeX 0.16.9 affiche « \\cdotp » en rouge pour « · » dans \\text{} : utiliser \\cdot."""
+        import re
+        for c in Chapitre.objects.all():
+            self.assertIsNone(re.search(r'\\text\{[^}]*·', c.contenu), f'{c.niveau.slug}/{c.slug}')
+
+    def test_script_du_niveau_est_versionne(self):
+        r = self.client.get(reverse('bac_facile:niveau', args=['1bac']))
+        self.assertRegex(r.content.decode(), r'bac_facile/js/1bac\.js\?v=\d+')
+
     def test_index_liste_les_niveaux_publies(self):
         Niveau.objects.filter(slug='1bac').update(publie=False)
         r = self.client.get(reverse('bac_facile:index'))

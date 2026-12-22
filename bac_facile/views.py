@@ -1,7 +1,18 @@
+import os
+
+from django.contrib.staticfiles import finders
 from django.shortcuts import get_object_or_404, render
 from django.templatetags.static import static
 
 from .models import Niveau
+
+
+def url_script(slug):
+    """URL du JavaScript du niveau, versionnée par la date du fichier : un navigateur ne garde pas un ancien script."""
+    chemin = f'bac_facile/js/{slug}.js'
+    url = static(chemin)
+    fichier = finders.find(chemin)
+    return f'{url}?v={int(os.path.getmtime(fichier))}' if fichier else url
 
 
 def index(request):
@@ -22,5 +33,5 @@ def niveau(request, slug):
         'niveaux_pied': Niveau.objects.filter(publie=True),
         'chapitres': chapitres,
         'groupes': groupes,
-        'script': static(f'bac_facile/js/{n.slug}.js'),
+        'script': url_script(n.slug),
     })
