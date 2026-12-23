@@ -25,9 +25,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-cle-de-developpement-locale')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# En production, définir DJANGO_DEBUG=0 (ou false/no/off).
+DEBUG = os.environ.get('DJANGO_DEBUG', '1').lower() not in ('0', 'false', 'no', 'off')
 
-ALLOWED_HOSTS = []
+if not DEBUG and 'DJANGO_SECRET_KEY' not in os.environ:
+    raise RuntimeError("DJANGO_SECRET_KEY doit être définie quand DJANGO_DEBUG est désactivé.")
+
+# Noms d'hôte séparés par des virgules, ex. : DJANGO_ALLOWED_HOSTS=utilisateur.pythonanywhere.com
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h.strip()]
 
 
 # Application definition
@@ -119,6 +124,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+# Destination de `collectstatic` (servie par PythonAnywhere via l'onglet Web > Static files).
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Email

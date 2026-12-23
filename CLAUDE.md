@@ -38,4 +38,5 @@ A French high-school (Moroccan bac) course site. Content lives in the database, 
 ## Gotchas
 
 - `index.html` at the repo root is a ~500 KB saved GitHub page. It is not part of the Django app, so ignore it.
-- `config/settings.py` is still the default dev setup: `DEBUG = True`, `ALLOWED_HOSTS = []`, a `SECRET_KEY` read from the `DJANGO_SECRET_KEY` env var with an insecure dev fallback, `LANGUAGE_CODE = 'en-us'` and `TIME_ZONE = 'UTC'`. It also has a non-standard `MAILERS` setting that Django ignores. Django uses `EMAIL_BACKEND` for email.
+- `config/settings.py` is dev by default and configured through env vars: `DJANGO_SECRET_KEY` (insecure dev fallback; required when `DJANGO_DEBUG=0`, otherwise settings raise), `DJANGO_DEBUG` (default on), `DJANGO_ALLOWED_HOSTS` (comma-separated). `STATIC_ROOT` is `staticfiles/` (gitignored). `LANGUAGE_CODE = 'en-us'` and `TIME_ZONE = 'UTC'` are still defaults. It also has a non-standard `MAILERS` setting that Django ignores. Django uses `EMAIL_BACKEND` for email.
+- `DEPLOIEMENT.md` is the PythonAnywhere deployment guide; `requirements.txt` pins Django only.
