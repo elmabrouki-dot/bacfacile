@@ -48,7 +48,7 @@
             </div>
             <h3 class="h5 fw-bold card-title mb-2 text-body">{{ article.titre }}</h3>
             <p class="card-text article-excerpt mb-4">
-              {{ article.contenu }}
+              {{ article.contenu_sans_reperes }}
             </p>
             <div class="mt-auto">
               <a href="{% url 'detail_article' article.id %}" class="btn btn-sm btn-outline-primary">

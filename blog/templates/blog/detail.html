@@ -20,7 +20,18 @@
           <h1 class="display-6 fw-bold text-body mb-4">{{ article.titre }}</h1>
 
           <div class="fs-5 lh-lg text-body">
-            {{ article.contenu|linebreaks }}
+            {% for bloc in article.blocs %}
+              {% if bloc.image %}
+                <figure class="article-figure">
+                  <a href="{{ bloc.image.fichier.url }}">
+                    <img src="{{ bloc.image.fichier.url }}" alt="{{ bloc.image.legende|default:"Agrandir l'image" }}">
+                  </a>
+                  {% if bloc.image.legende %}<figcaption>{{ bloc.image.legende }}</figcaption>{% endif %}
+                </figure>
+              {% else %}
+                {{ bloc.texte|linebreaks }}
+              {% endif %}
+            {% endfor %}
           </div>
         </div>
       </article>

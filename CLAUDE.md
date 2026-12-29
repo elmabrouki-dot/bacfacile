@@ -16,12 +16,13 @@ Run from the repo root, with the venv active (`source venv/bin/activate`) or via
 - All tests: `python manage.py test`
 - Single test: `python manage.py test blog.tests.NomDeLaClasse.test_methode`
 
-No linter or formatter is configured. `blog/tests.py` holds view tests (`AccueilViewTests`, `DetailArticleViewTests`) that use `reverse()` on the URL names and the Django test client, with articles created through `Article.objects.create`.
+No linter or formatter is configured. `blog/tests.py` holds view tests (`AccueilViewTests`, `DetailArticleViewTests`, ...) that use `reverse()` on the URL names and the Django test client, with articles created through `Article.objects.create`.
 
 ## Architecture
 
 - `config/urls.py` mounts `bac_facile.urls` at `bac-facile/`, `blog.urls` at the site root (`''`), and `admin/`. The URL names `accueil` (list) and `detail_article` (`article/<int:article_id>/`) are used in templates via `{% url %}`, so renaming them means updating the templates.
-- `blog/models.py` has a single model, `Article` (`titre`, `contenu`, `date_creation` with `auto_now_add`). It is registered in `blog/admin.py`, and articles are created through the admin.
+- `blog/models.py` has `Article` (`titre`, plain-text `contenu`, `date_creation` with `auto_now_add`) and `ImageArticle` (uploaded image, FK to `Article`, optional `legende`). Articles are created through the admin, with images as an inline.
+- Images are placed in the text with a `[image N]` marker, where `N` is `ImageArticle.numero` (assigned on save, never changed). `Article.blocs()` splits the text into text/image blocks for `detail.html`; images without a marker go at the end. Uploads go to `media/articles/` (gitignored, served by Django only when `DEBUG` is on).
 - `blog/views.py` has two function-based views. `accueil` lists articles newest first. `detail_article` uses `get_object_or_404`.
 - Templates are in `blog/templates/blog/`. `accueil.html` and `detail.html` extend `base.html`, which loads Bootstrap and `style.css` from `blog/static/blog/` through `{% static %}`. Bootstrap is served locally, not from a CDN.
 
@@ -39,4 +40,4 @@ A French high-school (Moroccan bac) course site. Content lives in the database, 
 
 - `index.html` at the repo root is a ~500 KB saved GitHub page. It is not part of the Django app, so ignore it.
 - `config/settings.py` is dev by default and configured through env vars: `DJANGO_SECRET_KEY` (insecure dev fallback; required when `DJANGO_DEBUG=0`, otherwise settings raise), `DJANGO_DEBUG` (default on), `DJANGO_ALLOWED_HOSTS` (comma-separated). `STATIC_ROOT` is `staticfiles/` (gitignored). `LANGUAGE_CODE = 'fr'` (dates and admin in French); `TIME_ZONE = 'UTC'` is still the default. It also has a non-standard `MAILERS` setting that Django ignores. Django uses `EMAIL_BACKEND` for email.
-- `DEPLOIEMENT.md` is the PythonAnywhere deployment guide; `requirements.txt` pins Django only.
+- `DEPLOIEMENT.md` is the PythonAnywhere deployment guide; `requirements.txt` pins Django and Pillow (needed by `ImageField`).
