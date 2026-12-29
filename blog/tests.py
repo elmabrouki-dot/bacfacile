@@ -1,3 +1,6 @@
+from datetime import datetime, timezone
+
+from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
@@ -75,3 +78,31 @@ class DetailArticleViewTests(TestCase):
     def test_non_integer_id_does_not_match_url(self):
         response = self.client.get('/article/abc/')
         self.assertEqual(response.status_code, 404)
+
+
+class BoutonAdminTests(TestCase):
+    lien = 'href="/admin/"'
+
+    def test_cache_aux_visiteurs(self):
+        self.assertNotContains(self.client.get(reverse('accueil')), self.lien)
+
+    def test_cache_aux_comptes_sans_acces_admin(self):
+        self.client.force_login(User.objects.create_user('eleve'))
+        self.assertNotContains(self.client.get(reverse('accueil')), self.lien)
+
+    def test_visible_pour_un_administrateur(self):
+        self.client.force_login(User.objects.create_user('prof', is_staff=True))
+        self.assertContains(self.client.get(reverse('accueil')), self.lien)
+
+
+class DatesEnFrancaisTests(TestCase):
+    def test_mois_en_francais(self):
+        article = Article.objects.create(titre='Titre', contenu='texte')
+        Article.objects.filter(pk=article.pk).update(
+            date_creation=datetime(2026, 8, 5, 9, 30, tzinfo=timezone.utc)
+        )
+        self.assertContains(self.client.get(reverse('accueil')), '5 août 2026')
+        self.assertContains(
+            self.client.get(reverse('detail_article', args=[article.pk])),
+            'Publié le 5 août 2026 à 09:30',
+        )
