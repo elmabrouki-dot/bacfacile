@@ -20,6 +20,13 @@ class BacFacileViewTests(TestCase):
         self.assertEqual(sorted(Chapitre.objects.filter(niveau__slug='1bac').values_list('ordre', flat=True)),
                          list(range(1, 30)))
 
+    def test_pied_de_page_annonce_le_bon_nombre_de_chapitres(self):
+        for n in Niveau.objects.all():
+            physique = n.chapitres.filter(matiere='Physique').count()
+            chimie = n.chapitres.filter(matiere='Chimie').count()
+            self.assertTrue(n.pied_texte.startswith(f'{n.nb_chapitres} chapitres complets'), n.pied_texte)
+            self.assertIn(f'({physique} de physique, {chimie} de chimie)', n.pied_texte)
+
     def test_1bac_energie_interne_renforcee_sm(self):
         c = Chapitre.objects.get(niveau__slug='1bac', slug='energie-interne')
         self.assertIn('PV = nRT', c.contenu)
