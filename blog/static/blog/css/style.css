@@ -55,15 +55,15 @@ body {
   color: var(--excerpt-color);
 }
 
-/* Images dans le texte d'un article */
+/* Images dans le texte d'un article : même largeur que la colonne de texte */
 .article-figure {
   margin: 1.5rem 0;
   text-align: center;
 }
 
 .article-figure img {
-  max-width: 100%;
-  max-height: 80vh;
+  width: 100%;
+  height: auto;
   border-radius: 0.5rem;
 }
 
