@@ -54,6 +54,26 @@ body {
   overflow: hidden;
   color: var(--excerpt-color);
 }
+
+/* Images dans le texte d'un article */
+.article-figure {
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.article-figure img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 0.5rem;
+}
+
+.article-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--bs-secondary-color);
+}
+
 /* Bouton "Retour" : fond du body au repos, le survol Bootstrap reste visible (bg-body !important le masquait) */
 .btn-retour {
   --bs-btn-bg: var(--bs-body-bg);

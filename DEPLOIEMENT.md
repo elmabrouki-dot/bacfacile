@@ -32,13 +32,13 @@ python manage.py createsuperuser  # accès à /admin/
 python manage.py collectstatic
 ```
 
-`db.sqlite3` n'est pas dans le dépôt : les articles du blog se recréent via `/admin/`.
+`db.sqlite3` n'est pas dans le dépôt : les articles du blog se recréent via `/admin/`. Le dossier `media/` (images des articles) n'y est pas non plus : si vous copiez `db.sqlite3` sur le serveur, copiez aussi `media/`.
 
 ## 4. Application web (onglet Web)
 
 1. *Add a new web app* > *Manual configuration* > même version de Python que le virtualenv.
 2. *Virtualenv* : `/home/<utilisateur>/.virtualenvs/bacfacile`
-3. *Static files* : URL `/static/` -> dossier `/home/<utilisateur>/bacfacile/staticfiles`
+3. *Static files* : URL `/static/` -> dossier `/home/<utilisateur>/bacfacile/staticfiles`, et URL `/media/` -> dossier `/home/<utilisateur>/bacfacile/media`
 4. Fichier WSGI : remplacer son contenu par :
 
 ```python
@@ -64,6 +64,7 @@ application = get_wsgi_application()
 
 ```bash
 cd ~/bacfacile && git pull
+pip install -r requirements.txt
 python manage.py migrate && python manage.py collectstatic --noinput
 ```
 puis *Reload* dans l'onglet Web.

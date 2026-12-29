@@ -127,6 +127,10 @@ STATIC_URL = 'static/'
 # Destination de `collectstatic` (servie par PythonAnywhere via l'onglet Web > Static files).
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Images des articles, envoyées depuis l'admin (servies par PythonAnywhere comme les fichiers statiques).
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
