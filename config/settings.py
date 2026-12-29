@@ -16,6 +16,15 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Réglages du serveur : fichier .env (hors git, créé par deploiement/installer.sh), une ligne NOM=valeur
+# par réglage. Une variable d'environnement déjà définie garde la priorité.
+_fichier_env = BASE_DIR / '.env'
+if _fichier_env.exists():
+    for _ligne in _fichier_env.read_text(encoding='utf-8').splitlines():
+        _nom, _egal, _valeur = _ligne.partition('=')
+        if _egal and not _nom.lstrip().startswith('#'):
+            os.environ.setdefault(_nom.strip(), _valeur.strip())
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
@@ -33,6 +42,19 @@ if not DEBUG and 'DJANGO_SECRET_KEY' not in os.environ:
 
 # Noms d'hôte séparés par des virgules, ex. : DJANGO_ALLOWED_HOSTS=utilisateur.pythonanywhere.com
 ALLOWED_HOSTS = [h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', '').split(',') if h.strip()]
+
+if not DEBUG:
+    # En ligne, le site est servi en HTTPS : les cookies de connexion ne passent jamais en HTTP.
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    # Le HTTPS s'arrête au serveur de PythonAnywhere, placé devant Django : sans ces adresses,
+    # Django pourrait refuser les formulaires (dont la connexion à /admin/).
+    CSRF_TRUSTED_ORIGINS = [f'https://{h}' for h in ALLOWED_HOSTS]
+    SILENCED_SYSTEM_CHECKS = [
+        'mail.E001',      # le site n'envoie pas d'e-mail
+        'security.W004',  # HSTS : à décider plus tard, difficile à annuler
+        'security.W008',  # redirection vers HTTPS faite par PythonAnywhere (Web > Force HTTPS)
+    ]
 
 
 # Application definition
