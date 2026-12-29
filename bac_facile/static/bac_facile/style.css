@@ -143,6 +143,9 @@ details.menu{position:relative;background:none;margin:0;border-radius:0}
 .spec small{display:block;font-weight:400;font-size:12px;opacity:.85}
 .screen{height:70px;border-radius:8px;margin:0 6px 8px;background:#000}
 .katex{white-space:nowrap}.katex.eq{display:block;text-align:center;margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}td .katex.eq{text-align:left}.katex-display{overflow-x:auto;overflow-y:hidden}
+/* Téléphone : une formule trop longue passe à la ligne après un signe (=, +, ×) au lieu d'être coupée */
+@media(max-width:600px){.katex:not(.eq){white-space:normal}.katex-display>.katex{white-space:nowrap}}
+@media(max-width:380px){.ex .katex{font-size:1em}}
 @media(max-width:600px){.box.law{font-size:14px!important;padding:14px 12px}.box.law .katex-display>.katex{font-size:1.05em}}
 .pred{display:flex;align-items:stretch;margin:12px 0;border-radius:10px;overflow:hidden;font-size:15px}
 .pred div{flex:1;padding:10px 14px;background:var(--night);color:#fff}.pred div:last-child{background:#2c3d55;text-align:right}
