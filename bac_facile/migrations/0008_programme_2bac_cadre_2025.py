@@ -75,6 +75,7 @@ REMPLACEMENTS = {
          r'cercle de rayon $R = \dfrac{mv_0}{|q|B}$ ; déflexion $D_m \approx \dfrac{D\,\ell}{R}$</p>'),
         ('<li>Calculer le rayon de la trajectoire.</li></ol>',
          r"<li>Calculer le rayon de la trajectoire.</li><li>Le champ ne règne que sur une largeur $\ell = 1{,}0$ cm. Calculer la déflexion magnétique sur un écran placé à $D = 50$ cm de l'entrée du champ.</li></ol>"),
+        (r'{eB} = \dfrac{1{,}67', r'{eB}$ $= \dfrac{1{,}67'),
         (r'{1{,}6\times10^{-19} \times 0{,}10} \approx 0{,}10$ m.</p>',
          r'{1{,}6\times10^{-19} \times 0{,}10} \approx 0{,}104$ m, soit environ 10 cm.</p>'
          r'<p><b>3.</b> $D_m \approx \dfrac{D\,\ell}{R}$ $= \dfrac{0{,}50 \times 0{,}010}{0{,}104}$ $\approx 4{,}8\times10^{-2}$ m, soit 4,8 cm.</p>'),
