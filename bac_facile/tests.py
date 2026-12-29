@@ -20,6 +20,27 @@ class BacFacileViewTests(TestCase):
         self.assertEqual(sorted(Chapitre.objects.filter(niveau__slug='1bac').values_list('ordre', flat=True)),
                          list(range(1, 30)))
 
+    def test_pied_de_page_annonce_le_bon_nombre_de_chapitres(self):
+        for n in Niveau.objects.all():
+            physique = n.chapitres.filter(matiere='Physique').count()
+            chimie = n.chapitres.filter(matiere='Chimie').count()
+            self.assertTrue(n.pied_texte.startswith(f'{n.nb_chapitres} chapitres complets'), n.pied_texte)
+            self.assertIn(f'({physique} de physique, {chimie} de chimie)', n.pied_texte)
+
+    def test_2bac_suit_le_cadre_de_reference_2025(self):
+        """Tous les remplacements de la migration 0008 sont appliqués."""
+        from importlib import import_module
+        m = import_module('bac_facile.migrations.0008_programme_2bac_cadre_2025')
+        for slug, remplacements in m.REMPLACEMENTS.items():
+            c = Chapitre.objects.get(niveau__slug='2bac', slug=slug)
+            for ancien, nouveau in remplacements:
+                self.assertEqual(c.contenu.count(nouveau), 1, f'{slug} : {ancien[:50]}')
+
+    def test_2bac_champ_electrique_reserve_a_sm(self):
+        c = Chapitre.objects.get(niveau__slug='2bac', slug='mouvements-plans')
+        self.assertIn('champ électrique uniforme <span class="sm">SM</span></h3>', c.contenu)
+        self.assertIn("Déviation d'un électron <span class=\"sm\">SM</span>", c.contenu)
+
     def test_1bac_energie_interne_renforcee_sm(self):
         c = Chapitre.objects.get(niveau__slug='1bac', slug='energie-interne')
         self.assertIn('PV = nRT', c.contenu)
