@@ -1,6 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
+from bac_facile.models import Niveau
+
 from .models import Article
 
 
@@ -27,6 +29,21 @@ class AccueilViewTests(TestCase):
         self.assertContains(response, 'Mon titre')
         self.assertContains(
             response, reverse('detail_article', args=[article.id])
+        )
+
+    def test_cours_affiches_avant_les_articles(self):
+        Article.objects.create(titre='Mon titre', contenu='texte')
+        html = self.client.get(reverse('accueil')).content.decode()
+        for niveau in Niveau.objects.all():
+            lien = reverse('bac_facile:niveau', args=[niveau.slug])
+            self.assertIn(lien, html)
+            self.assertLess(html.index(lien), html.index('Mon titre'))
+
+    def test_niveau_non_publie_absent(self):
+        Niveau.objects.filter(slug='1bac').update(publie=False)
+        response = self.client.get(reverse('accueil'))
+        self.assertNotContains(
+            response, reverse('bac_facile:niveau', args=['1bac'])
         )
 
 

@@ -28,6 +28,11 @@ body {
   color: #cbd5e1;
 }
 
+/* Titres posés directement sur le fond de page, sombre dans les deux thèmes */
+.section-titre {
+  color: #f8fafc;
+}
+
 /* Cartes d'articles */
 .article-card {
   border: 1px solid var(--card-border);
