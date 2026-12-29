@@ -1,70 +1,116 @@
-# Déploiement sur PythonAnywhere
+# Mettre le site en ligne sur PythonAnywhere
 
-Compte gratuit : `https://<utilisateur>.pythonanywhere.com`. Remplacer `<utilisateur>` partout.
+Votre site sera à l'adresse `https://votrenom.pythonanywhere.com`, où `votrenom` est le nom d'utilisateur que vous allez choisir.
 
-## 1. Récupérer le code (console Bash)
+Pour chaque commande : cliquez sur l'icône de copie à droite du bloc, collez dans la console de PythonAnywhere (Ctrl+V, ou Ctrl+Maj+V), puis appuyez sur Entrée. Vous n'avez rien à remplacer dans les commandes.
 
-```bash
-git clone https://github.com/elmabrouki-dot/bacfacile.git
-cd bacfacile
-mkvirtualenv --python=/usr/bin/python3.13 bacfacile   # Django 6.1 exige Python 3.12+ ; choisir une version disponible
-pip install -r requirements.txt
-```
+## Étape 1 : créer le compte gratuit
 
-## 2. Variables d'environnement
+1. Allez sur <https://www.pythonanywhere.com/pricing/> et créez un compte gratuit.
+2. Choisissez bien le nom d'utilisateur : il fera partie de l'adresse du site.
+3. Confirmez votre adresse e-mail avec le lien reçu.
 
-Ajouter à la fin de `~/.bashrc` (console) **et** dans le fichier WSGI (étape 4) :
+Gardez votre mot de passe pour vous : personne n'en a besoin pour la suite.
 
-```bash
-export DJANGO_SECRET_KEY='<clé aléatoire>'
-export DJANGO_DEBUG=0
-export DJANGO_ALLOWED_HOSTS='<utilisateur>.pythonanywhere.com'
-```
+## Étape 2 : copier le site depuis GitHub
 
-Générer la clé : `python -c "from django.core.management.utils import get_random_secret_key as g; print(g())"`
-
-## 3. Base de données et fichiers statiques
+Onglet **Consoles**, puis cliquez sur **Bash**. Une fenêtre noire s'ouvre. Collez :
 
 ```bash
-source ~/.bashrc
-python manage.py migrate          # crée aussi les 81 chapitres de Bac Facile
-python manage.py createsuperuser  # accès à /admin/
-python manage.py collectstatic
+git clone https://github.com/elmabrouki-dot/bacfacile.git ~/bacfacile
 ```
 
-`db.sqlite3` n'est pas dans le dépôt : les articles du blog se recréent via `/admin/`. Le dossier `media/` (images des articles) n'y est pas non plus : si vous copiez `db.sqlite3` sur le serveur, copiez aussi `media/`.
+**Vous devez voir** : `Cloning into ...`, puis quelques lignes qui finissent par `done.`
 
-## 4. Application web (onglet Web)
+## Étape 3 : envoyer vos articles et leurs images
 
-1. *Add a new web app* > *Manual configuration* > même version de Python que le virtualenv.
-2. *Virtualenv* : `/home/<utilisateur>/.virtualenvs/bacfacile`
-3. *Static files* : URL `/static/` -> dossier `/home/<utilisateur>/bacfacile/staticfiles`, et URL `/media/` -> dossier `/home/<utilisateur>/bacfacile/media`
-4. Fichier WSGI : remplacer son contenu par :
+1. Sur votre ordinateur, téléchargez le fichier `articles-bacfacile.zip` joint à la conversation. Ne le décompressez pas.
+2. Sur PythonAnywhere, onglet **Files**, cliquez sur le bouton orange **Upload a file** et choisissez ce fichier.
 
-```python
-import os
-import sys
+**Vous devez voir** : `articles-bacfacile.zip` dans la liste des fichiers, exactement avec ce nom.
 
-chemin = '/home/<utilisateur>/bacfacile'
-if chemin not in sys.path:
-    sys.path.insert(0, chemin)
+## Étape 4 : installer le site
 
-os.environ['DJANGO_SETTINGS_MODULE'] = 'config.settings'
-os.environ['DJANGO_SECRET_KEY'] = '<clé aléatoire>'
-os.environ['DJANGO_DEBUG'] = '0'
-os.environ['DJANGO_ALLOWED_HOSTS'] = '<utilisateur>.pythonanywhere.com'
-
-from django.core.wsgi import get_wsgi_application
-application = get_wsgi_application()
-```
-
-5. Cliquer sur *Reload*.
-
-## Mettre à jour après un `git push`
+Revenez dans la console Bash (onglet **Consoles**) et collez :
 
 ```bash
-cd ~/bacfacile && git pull
-pip install -r requirements.txt
-python manage.py migrate && python manage.py collectstatic --noinput
+bash ~/bacfacile/deploiement/installer.sh
 ```
-puis *Reload* dans l'onglet Web.
+
+**Vous devez voir** : cinq lignes numérotées de `1/5` à `5/5`, puis `TERMINÉ : 2 article(s) dans le blog.` et trois valeurs à copier. Laissez cette console ouverte, ces valeurs servent à l'étape 6.
+
+## Étape 5 : créer votre compte administrateur
+
+C'est le compte qui sert à écrire des articles en ligne. Il est différent de celui de votre ordinateur.
+
+```bash
+cd ~/bacfacile && ~/.virtualenvs/bacfacile/bin/python manage.py createsuperuser
+```
+
+Répondez aux questions : nom d'utilisateur, e-mail (vous pouvez laisser vide), puis mot de passe deux fois. **Rien ne s'affiche pendant que vous tapez le mot de passe, c'est normal.** Choisissez un mot de passe solide : la page de connexion sera visible sur Internet.
+
+**Vous devez voir** : une phrase qui dit que le superutilisateur a été créé.
+
+## Étape 6 : créer le site dans l'onglet Web
+
+1. Onglet **Web**, cliquez sur **Add a new web app**, puis **Next**.
+2. Choisissez **Manual configuration** (surtout pas « Django »), puis **Python 3.13**, puis **Next**.
+3. Sur la page qui s'affiche, descendez et remplissez avec les valeurs affichées à la fin de l'étape 4 :
+
+| Partie de la page | À remplir |
+|---|---|
+| **Virtualenv** | la valeur de la ligne `Virtualenv` |
+| **Static files**, première ligne | URL : `/static/` et Directory : la valeur de la ligne `/static/` |
+| **Static files**, deuxième ligne | URL : `/media/` et Directory : la valeur de la ligne `/media/` |
+| **Security** | activez **Force HTTPS** |
+
+## Étape 7 : relier le site à PythonAnywhere
+
+Revenez dans la console Bash et collez :
+
+```bash
+cp ~/bacfacile/deploiement/wsgi_pythonanywhere.py /var/www/${USER,,}_pythonanywhere_com_wsgi.py && echo "C'est bon"
+```
+
+**Vous devez voir** : `C'est bon`
+
+## Étape 8 : ouvrir le site
+
+Onglet **Web**, cliquez sur le gros bouton vert **Reload**, attendez quelques secondes, puis ouvrez l'adresse de votre site.
+
+Vérifiez :
+
+- la page d'accueil avec les cours et les deux articles ;
+- l'image dans l'article sur le bac 2026 ;
+- un chapitre de cours avec ses formules ;
+- la connexion sur `/admin/` avec le compte de l'étape 5.
+
+## Ensuite
+
+**Écrire des articles** : faites-le maintenant en ligne, sur `/admin/`. Un article ajouté sur votre ordinateur n'apparaît pas en ligne, et l'inverse non plus.
+
+**Garder le site en ligne** : avec un compte gratuit, le site s'arrête au bout d'un mois. PythonAnywhere vous envoie un e-mail avec un lien pour le prolonger. S'il s'arrête, un bouton de l'onglet **Web** le réactive ; vos fichiers sont conservés.
+
+**Mettre à jour le site** après un changement sur GitHub : collez cette commande dans une console Bash, puis cliquez sur **Reload** dans l'onglet **Web**. Vos articles en ligne ne sont pas touchés.
+
+```bash
+cd ~/bacfacile && git pull && bash deploiement/installer.sh
+```
+
+**Faire une sauvegarde** : de temps en temps, collez cette commande, puis téléchargez `sauvegarde-site.zip` depuis l'onglet **Files**. Ce fichier contient vos articles, vos images et vos comptes : ne le partagez pas.
+
+```bash
+cd ~/bacfacile && rm -f ~/sauvegarde-site.zip && python3 -m zipfile -c ~/sauvegarde-site.zip db.sqlite3 media && echo "Sauvegarde faite"
+```
+
+## En cas de problème
+
+| Ce que vous voyez | Que faire |
+|---|---|
+| `Python 3.13 n'est pas disponible` | Page **Account**, onglet **System image** : choisissez **innit**. Ouvrez une nouvelle console et refaites l'étape 4. |
+| `articles-bacfacile.zip est introuvable` | Vérifiez le nom du fichier dans l'onglet **Files**, puis refaites l'étape 4. |
+| « Something went wrong » sur le site | Vérifiez la ligne **Virtualenv** et la version de Python (étape 6), refaites l'étape 7, puis **Reload**. |
+| `Bad Request (400)` | L'adresse du site n'est pas `votrenom.pythonanywhere.com`. Dites-moi l'adresse affichée dans l'onglet **Web**. |
+| Site sans couleurs ni mise en page, ou image absente | Vérifiez les deux lignes **Static files** (étape 6), puis **Reload**. |
+
+Pour une autre erreur, ouvrez **Error log** dans l'onglet **Web** et envoyez-moi les dernières lignes. N'envoyez jamais un mot de passe ni le contenu du fichier `.env`.
